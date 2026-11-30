@@ -88,6 +88,7 @@ struct ProjectView: View {
                 } label: {
                     Image(systemName: "arrow.up.arrow.down")
                         .font(.title3)
+                        .foregroundColor(.purple)
                 }
             }
             .padding(.horizontal)
