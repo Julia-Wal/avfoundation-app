@@ -168,13 +168,11 @@ class CameraManager: NSObject, ObservableObject {
             guard let self = self else { return }
 
             let newPosition: AVCaptureDevice.Position = (self.cameraPosition == .back) ? .front : .back
-
-            guard let videoDevice = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: newPosition) else {
-                return
-            }
+            let bestCamera = getBestCamera(position: newPosition)
+            
 
             do {
-                let videoInput = try AVCaptureDeviceInput(device: videoDevice)
+                let videoInput = try AVCaptureDeviceInput(device: bestCamera!)
 
                 self.session.beginConfiguration()
 
