@@ -98,19 +98,18 @@ class CameraManager: NSObject, ObservableObject {
             position: self.cameraPosition
         ) else {
             print("No suitable camera available.")
-            self.session.commitConfiguration()
             return
         }
         let videoInput = try AVCaptureDeviceInput(device: videoDevice)
-        if self.session.canAddInput(videoInput) {
+        if self.session.canAddInput(videoInput) { // add error handling
             self.session.addInput(videoInput)
         }
 
-        if self.session.canAddOutput(self.photoOutput) {
+        if self.session.canAddOutput(self.photoOutput) { // add error handling
             self.session.addOutput(self.photoOutput)
         }
 
-        if self.session.canAddOutput(self.movieOutput) {
+        if self.session.canAddOutput(self.movieOutput) { // add error handling
             self.session.addOutput(self.movieOutput)
         }
     }
