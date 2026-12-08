@@ -168,6 +168,7 @@ class CameraManager: NSObject, ObservableObject {
         }
     }
 
+    // tbc. check functionality
     func focus(at point: CGPoint) {
         sessionQueue.async { [weak self] in
             guard let self = self else { return }

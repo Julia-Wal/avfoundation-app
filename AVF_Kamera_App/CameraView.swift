@@ -74,7 +74,6 @@ struct CameraBackgroundView: View {
     var body: some View {
         if isAuthorized {
             CameraPreview(session: session) { point in
-                // Da kriege ich iwie nen Fehler, muss ich mir nochmal angucken. Licht auf das Objekt fokussieren funktioniert
                 cameraManager.focus(at: point)
             }
             .ignoresSafeArea()
@@ -92,7 +91,6 @@ struct CameraBackgroundView: View {
 }
 
 // Funktioniert aktuell nur im .photo mode, macht dann oben links eine Preview von dem zuletzt gemachten Foto, im Ipad Format
-//TODO: Das Bildformat vom Bild an das Foto/Gerät anpassen, Thumbnail für video erstellen, wenn das da auch funktionieren soll.
 struct TopThumbnailView: View {
     let image: UIImage?
     
@@ -136,7 +134,6 @@ struct ModePickerView: View {
 
 
 // ShutterButton -> Wenn mode .photo macht Foto, wenn .video macht der Video und wird dann rot
-//TODO: Das Bildformat ist noch ziemlich abgefuckt, ich muss nochmal schauen, wie ich quasi Gerät native Bild/Video Formate erkenne und da gute Sachen mache
 struct ShutterButton: View {
     @ObservedObject var cameraManager: CameraManager
     @Binding var mode: CameraMode
@@ -196,5 +193,3 @@ struct CameraSwitchButton: View {
     ContentView()
 }
 
-//TODO: Mehr Features aus AVfoundations einbauen. Also Blitzlicht aktivieren, Bildformate, Iso/Blende/Belichtungszeit etc.
-// Swipen nach rechts, um wieder in die andere Ansicht von Duc zum kommen

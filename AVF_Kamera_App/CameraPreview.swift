@@ -38,7 +38,6 @@ struct CameraPreview : UIViewRepresentable {
             addGestureRecognizer(tapGesture)
         }
         
-        // TODO: Schauen, ob die Funktion broken ist, bzw was genau nicht funktioniert.
         @objc private func handleTap(_ sender: UITapGestureRecognizer) {
             let touchPoint = sender.location(in: self)
             let devicePoint = videoPreviewLayer.captureDevicePointConverted(fromLayerPoint: touchPoint)
