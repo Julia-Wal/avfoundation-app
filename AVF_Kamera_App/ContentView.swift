@@ -9,7 +9,7 @@ enum BottomBarSelectedTab: Int {
 
 struct ContentView: View {
     @State private var selectedTab: Int = BottomBarSelectedTab.project.rawValue
-    // initialisiert mit Project
+    // initialized in ProjectView
 
     @StateObject private var mediaStore: MediaStore
     @StateObject private var cameraManager: CameraManager
@@ -24,7 +24,7 @@ struct ContentView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Horizontaler Swipe = View wechsel
+            // Horizontal swipe = switch views
             TabView(selection: $selectedTab) {
 
                 CameraView(cameraManager: cameraManager)
@@ -44,7 +44,7 @@ struct ContentView: View {
                     : []
             )
 
-            // BottomBar nicht in CameraView und nicht wenn Keyboard true ist anzeigen
+            // Do not display the BottomBar within the CameraView nor when the keyboard is active.
             if selectedTab != BottomBarSelectedTab.camera.rawValue && !isKeyboardVisible{
                 BottomBar(
                     selectedTab: Binding(
@@ -78,7 +78,7 @@ struct ContentView: View {
 struct BottomBar: View {
     @Binding var selectedTab: BottomBarSelectedTab
 
-    // Navigation Elemente mit Funktion tabButton()
+    // Navigation elements with `tabButton()` function
     var body: some View {
         HStack {
             tabButton(
@@ -99,7 +99,6 @@ struct BottomBar: View {
                 tab: .textToSpeech
             )
         }
-        // Abstand & Hintergrund der Leiste
         .padding(.top, 12)
         .padding(.bottom, 8)
         .background(.regularMaterial)
@@ -112,7 +111,7 @@ struct BottomBar: View {
     ) -> some View {
         Button {
             selectedTab = tab
-        } label: { // einzelne Button Design
+        } label: { // individual button design
             VStack(spacing: 5) {
                 Image(systemName: image)
                     .font(.system(size: 22))

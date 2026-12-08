@@ -48,7 +48,7 @@ struct TextToSpeechView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12))
              }
                 
-            // Sprache auswählen
+            // set language
             HStack() {
                 Text("Language")
 
@@ -104,7 +104,7 @@ struct TextToSpeechView: View {
                                 string: text
                             )
                             
-                            // Einstellungen der Sprachausgabe
+                            // speech settings
                             utterance.rate = speechRate
                             utterance.pitchMultiplier = pitch
                             utterance.postUtteranceDelay = 0.1
@@ -113,7 +113,7 @@ struct TextToSpeechView: View {
                             utterance.voice =
                             AVSpeechSynthesisVoice(language: selectedLanguage)
                             
-                            // Sprachausgabe starten
+                            // Start speech
                             synthesizer.speak(utterance)
                         }
                         //.tint(.purple)
@@ -125,15 +125,15 @@ struct TextToSpeechView: View {
                     }
                     .buttonStyle(.borderedProminent)
 
-                // Tastatur schließen, wenn außerhalb getippt wird
+                // Close keyboard when tapping outside
                 if isEditorFocused{
                     Color.clear
-                        .contentShape(Rectangle()) // berührbare Fläche (außerhalb)
+                        .contentShape(Rectangle()) // touchable surface (outisde)
                         .onTapGesture {
                             isEditorFocused = false
                         }
                         .allowsHitTesting(true)
-                        .zIndex(1) // ebene 1 im zstack
+                        .zIndex(1) // top plain on zstack
                 }
             }
         }

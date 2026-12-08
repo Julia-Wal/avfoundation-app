@@ -61,10 +61,11 @@ struct ProjectView: View {
             }
         }
 
-        items.sort { first, second in
+        // sort
+        items.sort {first, second in
             newestFirst
-                ? first.project.createdAt > second.project.createdAt
-                : first.project.createdAt < second.project.createdAt
+                ? first.project.createdAt > second.project.createdAt // newest
+                : first.project.createdAt < second.project.createdAt // oldest
         }
 
         return items
@@ -114,7 +115,7 @@ struct ProjectView: View {
             }
             .padding(.horizontal)
 
-            // Anzeige der ausgewählten Medien oder Platzhalter
+            // Display selected media or placeholder
             if !filteredThumbnails.isEmpty {
 
                 ScrollView {
@@ -133,7 +134,7 @@ struct ProjectView: View {
                                         .clipped()
                                         .cornerRadius(12)
 
-                                    // Play-Symbol bei Videos
+                                    // Play-Symbol on videosthumbnails
                                     if media.project.type == .video {
                                         Image(systemName: "play.circle.fill")
                                             .font(.system(size: 30))
@@ -142,13 +143,13 @@ struct ProjectView: View {
                                     }
                                 }
 
-                                // Dateiname
+                                // data name
                                 Text(media.project.name)
                                     .font(.caption)
                                     .fontWeight(.medium)
                                     .lineLimit(1)
 
-                                // Erstellungsdatum
+                                // Creation date
                                 Text(media.project.createdAt, style: .date)
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
@@ -159,7 +160,8 @@ struct ProjectView: View {
                 }
 
             } else {
-
+                
+                // placeholder
                 ContentUnavailableView(
                     "No Projects",
                     systemImage: "photo.on.rectangle.angled",
@@ -189,10 +191,8 @@ struct ProjectView: View {
         }
         .padding(.top)
 
-        .onChange(of: selectedItems) { oldValue, newValue in
+        .onChange(of: selectedItems) {oldValue, newValue in
             Task {
-                mediaStore.mediaThumbnails = []
-
                 for item in newValue {
                     let isVideo = item.supportedContentTypes.contains { $0.conforms(to: .movie) }
 
@@ -209,10 +209,10 @@ struct ProjectView: View {
                         continue
                     }
 
-                    // Prüfen, ob es ein Bild ist
+                    // Check whether it is an image
                     if let data = try? await item.loadTransferable(type: Data.self) {
 
-                        // Bild vorerst temporär speichern
+                        // save medie temporaly
                         let url = FileManager.default.temporaryDirectory
                             .appendingPathComponent(UUID().uuidString + ".jpg")
 
@@ -254,9 +254,9 @@ struct ProjectView: View {
     func addProject(_ project: Project, url: URL) {
         var thumbnail: UIImage?
 
-        if project.type == .picture { // Bei Bild: Bild direkt laden
+        if project.type == .picture { // picture: use picture as thumbnail
             thumbnail = UIImage(contentsOfFile: url.path)
-        } else if project.type == .video { // Thumbnail aus Video generieren
+        } else if project.type == .video { // video: generate thumbnail
             thumbnail = generateThumbnail(url: url)
         }
 
@@ -284,7 +284,7 @@ struct ProjectView: View {
         return thumbnail
     }
 
-    // Funktion für die Filter-Buttons
+    // filter button function
     func filterButton(_ title: String) -> some View {
 
         Button {
